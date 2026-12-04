@@ -1,3 +1,4 @@
+// Vercel server function: API key yahan chhupi rehti hai
 module.exports = async (req, res) => {
   const q = String(req.query.q || '').trim().slice(0, 100);
   const key = process.env.YOUTUBE_API_KEY;
