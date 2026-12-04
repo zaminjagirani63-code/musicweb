@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zamin Music Web</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0a12;color:#f4f1ff;font-family:system-ui,sans-serif;padding:16px 16px 90px;max-width:560px;margin:auto}
+h1{font-size:24px;margin-bottom:14px}h1 span{color:#ffb347}
+form{display:flex;gap:8px}
+input{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid #35304f;background:#171427;color:#fff;font-size:16px}
+button{border:0;border-radius:12px;padding:10px 14px;background:#25213a;color:#fff;cursor:pointer;font-size:15px}
+.main{background:#ffb347;color:#1a1000;font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0}.chips button{white-space:nowrap}
+#player{display:none;position:sticky;top:0;background:#0b0a12;padding:8px 0;z-index:2}
+#frame{width:100%;aspect-ratio:16/9;min-height:200px}
+#now{padding:8px 0;font-size:14px}
+.ctl{display:flex;gap:8px}
+.item{display:flex;gap:10px;align-items:center;padding:8px 0;cursor:pointer}
+.item img{width:96px;height:54px;object-fit:cover;border-radius:8px}
+.item div{flex:1;min-width:0;font-size:14px}.item small{display:block;color:#a49fc0}
+#msg{color:#a49fc0;padding:10px 0;font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:12px;padding:12px;background:#141122}
+
+/* pro theme */
+body{background:radial-gradient(circle at 50% -10%,#10386b,#040b18 55%) fixed;color:#eef7ff}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{display:flex;align-items:center;gap:12px;margin-bottom:16px}header h1{margin:0}header small{color:#8fb0d0}
+.logo{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#19d3ff,#2f6bff);color:#02101f;box-shadow:0 6px 24px #19a8ff66}
+h1 span{color:#35d0ff}
+input{background:#0b1b33;border-color:#1d3f66}
+button{background:#102544;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.main{background:linear-gradient(135deg,#19d3ff,#2f6bff);color:#02101f}
+#player{background:#06101f}.ctl button{flex:1}
+.item{background:#0a1a31;border:1px solid #17365c;border-radius:14px;padding:8px;margin-bottom:8px}
+.item small,#msg{color:#8fb0d0}
+h2{font-size:17px;margin:22px 0 10px}
+.channel{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:10px;border-radius:16px;border:1px solid #1f5c91;background:linear-gradient(135deg,#0c2a4d,#0a1830);color:#eef7ff;text-decoration:none}
+.channel svg{color:#35d0ff;width:28px;height:28px}.channel small{display:block;color:#8fb0d0}
+nav{background:#071326ee;border-top:1px solid #17365c;justify-content:space-around;gap:0;padding:8px}
+nav button{background:none;flex-direction:column;gap:3px;font-size:12px;color:#8fb0d0}
+</style>
+</head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div><div><h1>Zamin <span>Music</span></h1><small>Search karein, suniye</small></div></header>
+<form id="form"><input id="q" placeholder="Song ya singer likhein" autocomplete="off"><button class="main" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
+<div class="chips" id="chips"></div>
+<div id="player">
+  <div id="frame"></div>
+  <div id="now"></div>
+  <div class="ctl"><button id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5 9 12l10 7ZM5 5v14"/></svg>Previous</button><button id="next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 10 7-10 7ZM19 5v14"/></svg></button></div>
+</div>
+<div id="msg">Apna pasandida song search karein.</div>
+<div id="list"></div>
+<section id="channels"><h2>Hamare Channels</h2>
+<a class="channel" href="https://t.me/KINGPROFESSORBACK" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z M22 2 11 13"/></svg><div>Telegram Channel<small>@KINGPROFESSORBACK</small></div></a>
+<a class="channel" href="https://www.youtube.com/@PROXZAMIN-z9l" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-3v10l-6-3"/></svg><div>YouTube Channel<small>@PROXZAMIN-z9l</small></div></a>
+</section>
+<nav><button id="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg>Home</button><button id="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search</button><button id="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Results</button><button id="favs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 15 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.5C21 15 12 20 12 20Z"/></svg>Favourites</button><button id="ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z M22 2 11 13"/></svg>Channels</button></nav>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const $=id=>document.getElementById(id);
+let results=[],queue=[],index=0,yt=null,view='results';
+const load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let favs=[];try{favs=JSON.parse(load('zfavs'))||[]}catch(e){}
+const decode=s=>new DOMParser().parseFromString(s,'text/html').documentElement.textContent;
+
+async function fetchSongs(q){
+  const r=await fetch('/api/search?q='+encodeURIComponent(q)).catch(()=>null);
+  if(r&&(r.headers.get('content-type')||'').includes('json')){
+    const d=await r.json();
+    if(!r.ok) throw new Error(d.error?.message||d.error||'Search fail');
+    return d.items;
+  }
+  // Testing mode (Tiiny Host): server function nahi hota
+  let key=load('zkey')||prompt('Testing mode: apni YouTube API key paste karein (sirf is browser mein save hogi)');
+  if(!key) throw new Error('API key chahiye');
+  const p=new URLSearchParams({part:'snippet',type:'video',videoEmbeddable:'true',videoCategoryId:'10',maxResults:'20',q,key:key.trim()});
+  const res=await fetch('https://www.googleapis.com/youtube/v3/search?'+p);
+  const d=await res.json();
+  if(!res.ok){save('zkey','');throw new Error(d.error?.message||'Search fail')}
+  save('zkey',key.trim());
+  return d.items;
+}
+
+async function search(q){
+  view='results';$('list').textContent='';$('msg').textContent='Search ho raha hai...';
+  try{
+    results=(await fetchSongs(q)).map(i=>({id:i.id.videoId,title:decode(i.snippet.title),by:decode(i.snippet.channelTitle),img:i.snippet.thumbnails.medium.url}));
+    render();
+  }catch(e){$('msg').textContent='Masla: '+e.message}
+}
+
+function render(){
+  const songs=view==='favs'?favs:results;
+  $('list').textContent='';
+  $('msg').textContent=songs.length?'':(view==='favs'?'Abhi koi favourite nahi.':'Koi song nahi mila.');
+  songs.forEach((s,i)=>{
+    const row=document.createElement('div');row.className='item';
+    const img=document.createElement('img');img.src=s.img;img.alt='';
+    const text=document.createElement('div');text.textContent=s.title;
+    const by=document.createElement('small');by.textContent=s.by;text.append(by);
+    const heart=document.createElement('button');
+    heart.textContent=favs.some(f=>f.id===s.id)?'♥':'♡';
+    heart.onclick=e=>{e.stopPropagation();const n=favs.findIndex(f=>f.id===s.id);n<0?favs.push(s):favs.splice(n,1);save('zfavs',JSON.stringify(favs));render()};
+    row.onclick=()=>{queue=[...songs];play(i)};
+    row.append(img,text,heart);$('list').append(row);
+  });
+}
+
+function play(i){
+  if(!queue.length) return;
+  index=(i+queue.length)%queue.length;
+  const s=queue[index];
+  $('player').style.display='block';$('now').textContent=s.title;
+  if(yt){if(yt.loadVideoById) yt.loadVideoById(s.id);return}
+  if(!window.YT||!YT.Player){$('now').textContent='Player load ho raha hai, dobara tap karein.';return}
+  const el=document.createElement('div');$('frame').append(el);
+  yt=new YT.Player(el,{width:'100%',height:'100%',videoId:s.id,playerVars:{autoplay:1,playsinline:1},
+    events:{onReady:e=>e.target.loadVideoById(queue[index].id),onStateChange:e=>{if(e.data===0)play(index+1)}}});
+}
+
+$('form').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(q)search(q)};
+['Punjabi songs','Romantic songs','Party songs','Sufi songs','Trending songs'].forEach(c=>{
+  const b=document.createElement('button');b.textContent=c.replace(' songs','');
+  b.onclick=()=>{$('q').value=c;search(c)};$('chips').append(b);
+});
+$('prev').onclick=()=>play(index-1);
+$('next').onclick=()=>play(index+1);
+$('top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$('find').onclick=()=>{scrollTo(0,0);$('q').focus()};
+$('ch').onclick=()=>$('channels').scrollIntoView({behavior:'smooth'});
+$('home').onclick=()=>{view='results';render()};
+$('favs').onclick=()=>{view='favs';render()};
+</script>
+</body>
+</html>
